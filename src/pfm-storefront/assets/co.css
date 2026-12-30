@@ -347,3 +347,13 @@ body.pfm-co .pfm-ty-act.pfm-ty-act2{grid-template-columns:1fr}
 body.pfm-co .pfm-ty-act .pfm-co-btn.pfm-co-solid svg{color:#fff}
 body.pfm-co .pfm-ty-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 12px;border:1px solid #BFE5CD;border-radius:14px;background:#E9F7EE;font:700 14px/1.25 var(--f);color:#12683C!important;text-decoration:none!important;text-align:center}
 body.pfm-co .pfm-ty-wa svg{flex:none;width:19px;height:19px}
+/* 2.5.2: spacing and the bar (matched to the theme's stronger rules) */
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tfoot{margin:20px 0 6px}
+body.pfm-co #order_review #payment .place-order{display:flex;align-items:center;gap:12px}
+@media(max-width:899px){
+body.pfm-co #order_review #payment .place-order{margin:14px 0 0!important}
+body.pfm-co:not(.pfm-typing) #order_review #payment .place-order{margin:0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))!important;border-top:1px solid var(--ln)!important;background:#fff!important}
+}
+@media(min-width:900px){body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tfoot{margin:0 0 20px}body.pfm-co #order_review #payment .place-order{margin-top:16px!important}}
+body.pfm-co .pfm-ty-row b .pfm-free{color:#1F7A4D!important;font-weight:700!important}
+body.pfm-co.woocommerce-order-received .pfm-co-f p:first-child{display:none}
