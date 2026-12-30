@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PFM Storefront
  * Description: New Pure Food Mart storefront helpers: logo, cleaned product photos, order options on the product page and the store checkout design. Display only: it never changes products, prices, stock, orders, CartFlows landing pages or their checkout. This build works only on the staging copy.
- * Version: 2.3.2
+ * Version: 2.4.0
  * Author: Pure Food Mart
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PFM_SF_VER', '2.3.2' );
+define( 'PFM_SF_VER', '2.4.0' );
 define( 'PFM_SF_IMG_REV', 'b' ); // change when the pictures change
 define( 'PFM_SF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PFM_SF_URL', plugin_dir_url( __FILE__ ) );
@@ -70,11 +70,19 @@ function pfm_sf_cfg() {
 		// extra product rows on the home page: placed just before the row whose heading is given in "before"
 		'home_rows'  => array(
 			array(
-				'before' => 'Khejur Gur',
+				'before' => 'Akher Gur',
 				'title'  => 'Katimon Raw Mango',
 				'sub'    => 'Green Katimon kacha aam in 3 kg, 5 kg and 6 kg packs.',
 				'ids'    => '5658,5031,5030',
 			),
+		),
+		// 2.4.0: order of the home page (display only). Sections are named by their Elementor ids in the bundled home template.
+		'home_order' => array(
+			'sections' => array( 'featured' => '20a849b', 'usp' => '8608951', 'khejur' => 'ac68e63', 'combo' => 'fdaa353', 'akher' => '6041f24', 'end' => '7edb53b' ),
+			'featured' => '5658,92,7964,14766',
+			'cats'     => array( 'Raw Mango', 'Akher Gur', 'Khejur Gur', 'Gawa Ghee', 'Til Khaja' ),
+			'mango'    => array( 'label' => 'Raw Mango', 'img' => 'mango', 'ids' => array( 5658, 5031, 5030 ) ),
+			'more'     => array( 'title' => 'Ghee & Til Khaja', 'sub' => 'Danadar gawa ghee, and til khaja made with akher gur.', 'ids' => '14766,16496,16783,16784' ),
 		),
 		// wording fixes inside the storefront templates (old text => new text)
 		'retext'     => array( 'Try patali, ghee or combo.' => 'Try patali, ghee or danadar.', 'Search gur, ghee, combos' => 'Search gur, ghee, mango' ),
@@ -651,10 +659,111 @@ add_filter(
 				$html
 			);
 		}
-		return $html;
+		return pfm_sf_home_order( $html, $cfg );
 	},
 	20
 );
+
+/**
+ * 2.4.0: puts the home page in the order mango, akher gur, khejur gur, ghee and the rest.
+ * Works on the finished page only; nothing is saved. If the page is not built as expected, it is returned unchanged.
+ */
+function pfm_sf_home_order( $html, $cfg ) {
+	if ( empty( $cfg['home_order'] ) || ! is_array( $cfg['home_order'] ) ) {
+		return $html;
+	}
+	$o   = $cfg['home_order'];
+	$out = $html;
+
+	// 1. the round category links
+	if ( ! empty( $o['cats'] ) && preg_match( '#(<nav class="pfm-cats"[^>]*>)(.*?)(</nav>)#s', $out, $m, PREG_OFFSET_CAPTURE ) ) {
+		$links = array();
+		if ( preg_match_all( '#<a href="[^"]*"><i>.*?</i><b>(.*?)</b></a>#s', $m[2][0], $mm, PREG_SET_ORDER ) ) {
+			foreach ( $mm as $a ) {
+				$links[ trim( wp_strip_all_tags( $a[1] ) ) ] = $a[0];
+			}
+		}
+		if ( ! empty( $o['mango'] ) && $links && function_exists( 'wc_get_product' ) ) {
+			$stock = false;
+			foreach ( (array) $o['mango']['ids'] as $id ) {
+				$p = wc_get_product( (int) $id );
+				if ( $p && $p->is_in_stock() ) {
+					$stock = true;
+					break;
+				}
+			}
+			$up   = wp_upload_dir();
+			$file = 'pfm-sf/pfm-' . sanitize_key( $o['mango']['img'] ) . '-' . PFM_SF_IMG_REV . '-300.webp';
+			if ( $stock && file_exists( trailingslashit( $up['basedir'] ) . $file ) ) {
+				$links[ $o['mango']['label'] ] = '<a href="' . esc_url( home_url( '/?s=mango&post_type=product' ) ) . '"><i><img src="' . esc_url( trailingslashit( $up['baseurl'] ) . $file ) . '" alt="" width="150" height="150" loading="lazy"></i><b>' . esc_html( $o['mango']['label'] ) . '</b></a>';
+			}
+		}
+		if ( $links ) {
+			$nav = '';
+			foreach ( (array) $o['cats'] as $label ) {
+				if ( isset( $links[ $label ] ) ) {
+					$nav .= $links[ $label ];
+					unset( $links[ $label ] );
+				}
+			}
+			$nav .= implode( '', $links );
+			$out  = substr( $out, 0, $m[2][1] ) . $nav . substr( $out, $m[2][1] + strlen( $m[2][0] ) );
+		}
+	}
+
+	// 2. the product rows
+	if ( empty( $o['sections'] ) ) {
+		return $out;
+	}
+	$pos  = array();
+	$last = -1;
+	foreach ( $o['sections'] as $key => $id ) {
+		$at = strpos( $out, '<div class="elementor-element elementor-element-' . $id . ' ' );
+		if ( false === $at || $at <= $last ) {
+			return $out; // not the page we know: leave the rows as they are
+		}
+		$pos[ $key ] = $at;
+		$last        = $at;
+	}
+	$seg = array(
+		'featured' => substr( $out, $pos['featured'], $pos['usp'] - $pos['featured'] ),
+		'usp'      => substr( $out, $pos['usp'], $pos['khejur'] - $pos['usp'] ),
+		'khejur'   => substr( $out, $pos['khejur'], $pos['combo'] - $pos['khejur'] ),
+		'combo'    => substr( $out, $pos['combo'], $pos['akher'] - $pos['combo'] ),
+		'akher'    => substr( $out, $pos['akher'], $pos['end'] - $pos['akher'] ),
+	);
+	if ( ! empty( $o['featured'] ) ) {
+		$list = do_shortcode( '[products ids="' . esc_attr( preg_replace( '/[^0-9,]/', '', $o['featured'] ) ) . '" columns="2" orderby="post__in"]' );
+		if ( false !== strpos( $list, '<li' ) ) {
+			$new = preg_replace_callback(
+				'#<div class="woocommerce columns-\d+\s*">\s*<ul class="products.*?</ul>\s*</div>#s',
+				function () use ( $list ) {
+					return $list;
+				},
+				$seg['featured'],
+				1
+			);
+			if ( is_string( $new ) ) {
+				$seg['featured'] = $new;
+			}
+		}
+	}
+	if ( ! empty( $o['more']['ids'] ) && ! empty( $o['more']['title'] ) ) {
+		$list = do_shortcode( '[products ids="' . esc_attr( preg_replace( '/[^0-9,]/', '', $o['more']['ids'] ) ) . '" columns="4" orderby="post__in"]' );
+		$k    = rtrim( $seg['khejur'] );
+		$tail = substr( $seg['khejur'], strlen( $k ) );
+		if ( false !== strpos( $list, '<li' ) && preg_match( '#</div>\s*</div>$#', $k ) ) {
+			$cut   = strrpos( $k, '</div>', -7 ); // the closing tag of the inner box
+			$block = '<div class="pfm-row-x pfm-row-more"><div class="pfm-sh"><h2>' . esc_html( $o['more']['title'] ) . '</h2></div>';
+			$block .= ! empty( $o['more']['sub'] ) ? '<p class="pfm-ss">' . esc_html( $o['more']['sub'] ) . '</p>' : '';
+			$block .= '<div class="pfm-grid">' . $list . '</div></div>';
+			if ( false !== $cut ) {
+				$seg['khejur'] = substr( $k, 0, $cut ) . $block . substr( $k, $cut ) . $tail;
+			}
+		}
+	}
+	return substr( $out, 0, $pos['featured'] ) . $seg['featured'] . $seg['usp'] . $seg['akher'] . $seg['khejur'] . $seg['combo'] . substr( $out, $pos['end'] );
+}
 
 /* ---------------------------------------------------------------------------
  * 1b. Which products the new store lists (display only)

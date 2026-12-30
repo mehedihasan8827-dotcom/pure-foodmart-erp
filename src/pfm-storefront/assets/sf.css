@@ -159,3 +159,6 @@ li:has(>a[href*="/product-category/combos"]){display:none!important}
 .pfm-hero .pfm-slide.pfm-bn .pfm-bn-card .pfm-bn-h{font-size:18.5px;margin:5px 0 2px}
 .pfm-hero .pfm-slide.pfm-bn .pfm-bn-card .pfm-bn-s{font-size:11px}
 }
+
+/* 2.4.0: the "Ghee & Til Khaja" row at the end of the Khejur Gur section */
+.pfm-row-x.pfm-row-more{margin:44px 0 0;width:100%}
