@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PFM Storefront
  * Description: New Pure Food Mart storefront helpers: logo, cleaned product photos, order options on the product page and the store checkout design. Display only: it never changes products, prices, stock, orders, CartFlows landing pages or their checkout. This build works only on the staging copy.
- * Version: 2.4.0
+ * Version: 2.4.1
  * Author: Pure Food Mart
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PFM_SF_VER', '2.4.0' );
+define( 'PFM_SF_VER', '2.4.1' );
 define( 'PFM_SF_IMG_REV', 'b' ); // change when the pictures change
 define( 'PFM_SF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PFM_SF_URL', plugin_dir_url( __FILE__ ) );
@@ -80,10 +80,12 @@ function pfm_sf_cfg() {
 		'home_order' => array(
 			'sections' => array( 'featured' => '20a849b', 'usp' => '8608951', 'khejur' => 'ac68e63', 'combo' => 'fdaa353', 'akher' => '6041f24', 'end' => '7edb53b' ),
 			'featured' => '5658,92,7964,14766',
-			'cats'     => array( 'Raw Mango', 'Akher Gur', 'Khejur Gur', 'Gawa Ghee', 'Til Khaja' ),
-			'mango'    => array( 'label' => 'Raw Mango', 'img' => 'mango', 'ids' => array( 5658, 5031, 5030 ) ),
+			'cats'     => array( 'Mango', 'Akher Gur', 'Khejur Gur', 'Gawa Ghee', 'Til Khaja' ),
+			'mango'    => array( 'label' => 'Mango', 'img' => 'mango', 'ids' => array( 5658, 5031, 5030 ) ),
 			'more'     => array( 'title' => 'Ghee & Til Khaja', 'sub' => 'Danadar gawa ghee, and til khaja made with akher gur.', 'ids' => '14766,16496,16783,16784' ),
 		),
+		// 2.4.1: order of the products on the shop and category pages (display only): mango, akher gur, khejur gur, ghee, til khaja, then the rest
+		'shop_order' => array( 5658, 5031, 5030, 91, 92, 948, 1069, 7964, 7965, 7966, 577, 443, 445, 16507, 14766, 16496, 16783, 16784 ),
 		// wording fixes inside the storefront templates (old text => new text)
 		'retext'     => array( 'Try patali, ghee or combo.' => 'Try patali, ghee or danadar.', 'Search gur, ghee, combos' => 'Search gur, ghee, mango' ),
 		// photos named inside the page templates (file stem in the media library => cleaned photo)
@@ -876,8 +878,37 @@ add_action(
 		$q->set( 'tax_query', is_array( $r[0] ) ? $r[0] : array() );
 		$q->set( 'post__in', $r[1] );
 		$q->set( 'post__not_in', $r[2] );
+		// 2.4.1: our own order on the shop and category pages, unless the visitor picked a sort order
+		if ( $q->is_main_query() && ! $q->is_search() && empty( $_GET['orderby'] ) ) { // phpcs:ignore
+			$q->set( 'pfm_sf_order', 1 );
+		}
 	},
 	99
+);
+
+/** 2.4.1: the shop and category pages list products in the order set in 'shop_order'. Nothing is saved on the products. */
+add_filter(
+	'posts_clauses',
+	function ( $c, $q ) {
+		if ( ! ( $q instanceof WP_Query ) || ! $q->get( 'pfm_sf_order' ) || ! is_array( $c ) ) {
+			return $c;
+		}
+		$cfg = pfm_sf_cfg();
+		$ids = ! empty( $cfg['shop_order'] ) ? array_values( array_unique( array_filter( array_map( 'intval', (array) $cfg['shop_order'] ) ) ) ) : array();
+		if ( ! $ids ) {
+			return $c;
+		}
+		global $wpdb;
+		$case = 'CASE ' . $wpdb->posts . '.ID';
+		foreach ( $ids as $i => $id ) {
+			$case .= ' WHEN ' . $id . ' THEN ' . ( $i + 1 );
+		}
+		$case        .= ' ELSE ' . ( count( $ids ) + 1 ) . ' END ASC';
+		$c['orderby'] = $case . ( ! empty( $c['orderby'] ) ? ', ' . $c['orderby'] : '' );
+		return $c;
+	},
+	99,
+	2
 );
 
 /** Hand-picked product rows ([products ids="..."]) on storefront pages. */
