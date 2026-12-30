@@ -357,3 +357,4 @@ body.pfm-co:not(.pfm-typing) #order_review #payment .place-order{margin:0!import
 @media(min-width:900px){body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tfoot{margin:0 0 20px}body.pfm-co #order_review #payment .place-order{margin-top:16px!important}}
 body.pfm-co .pfm-ty-row b .pfm-free{color:#1F7A4D!important;font-weight:700!important}
 body.pfm-co.woocommerce-order-received .pfm-co-f p:first-child{display:none}
+body.pfm-co #order_review #payment #place_order{border-radius:14px!important}
