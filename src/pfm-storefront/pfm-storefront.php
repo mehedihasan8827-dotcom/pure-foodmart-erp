@@ -667,6 +667,21 @@ add_filter(
 	20
 );
 
+/** 2.5.0: pages outside the shop (terms, privacy, not found...) share the same menus and footer, so their links follow the same order. Never on a landing page. */
+add_filter(
+	'elementor/frontend/the_content',
+	function ( $html ) {
+		if ( ! is_string( $html ) || ! pfm_sf_on() || is_admin() || ! did_action( 'wp' ) || '' !== pfm_sf_ctx() || is_singular( 'cartflows_step' ) || pfm_sf_has_wcf() ) {
+			return $html;
+		}
+		if ( false === strpos( $html, 'pfm-dnav' ) && false === strpos( $html, 'pfm-dr-' ) && false === strpos( $html, 'pfm-cols' ) ) {
+			return $html; // not our header or footer
+		}
+		return pfm_sf_cat_links_order( $html, pfm_sf_cfg() );
+	},
+	21
+);
+
 /** 2.4.2: is any pack of the mango in stock? (asked once per page) */
 function pfm_sf_mango_on( $cfg ) {
 	static $on = null;
