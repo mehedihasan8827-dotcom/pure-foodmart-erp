@@ -1,1 +1,1 @@
-{"version": "2.4.2", "zip": "pfm-storefront-2.4.2-live.zip", "sha256": "ff7a967394219f158ebdbf480a6142819f8d649eff868d00fb6ee3114ff0fedb", "notes": "Menus, shop buttons and footer in the same order with Mango first"}
+{"version": "2.5.3", "zip": "pfm-storefront-2.5.3-live.zip", "sha256": "d48ce7d4b15c7ec476c320c71789be713cc2bb493ad001512324dc8cf294498e", "notes": "Simpler checkout and thank-you page; no Track link; no phone-order block"}
