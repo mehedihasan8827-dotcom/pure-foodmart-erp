@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PFM Storefront
  * Description: New Pure Food Mart storefront helpers: logo, cleaned product photos, order options on the product page and the store checkout design. Display only: it never changes products, prices, stock, orders, CartFlows landing pages or their checkout. This build works only on the staging copy.
- * Version: 2.4.1
+ * Version: 2.4.2
  * Author: Pure Food Mart
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PFM_SF_VER', '2.4.1' );
+define( 'PFM_SF_VER', '2.4.2' );
 define( 'PFM_SF_IMG_REV', 'b' ); // change when the pictures change
 define( 'PFM_SF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PFM_SF_URL', plugin_dir_url( __FILE__ ) );
@@ -621,6 +621,7 @@ add_filter(
 		if ( ! empty( $cfg['retext'] ) && is_array( $cfg['retext'] ) ) {
 			$html = strtr( $html, $cfg['retext'] );
 		}
+		$html = pfm_sf_cat_links_order( $html, $cfg );
 		if ( ! is_front_page() ) {
 			return $html;
 		}
@@ -665,6 +666,66 @@ add_filter(
 	},
 	20
 );
+
+/** 2.4.2: is any pack of the mango in stock? (asked once per page) */
+function pfm_sf_mango_on( $cfg ) {
+	static $on = null;
+	if ( null === $on ) {
+		$on = false;
+		if ( ! empty( $cfg['home_order']['mango']['ids'] ) && function_exists( 'wc_get_product' ) ) {
+			foreach ( (array) $cfg['home_order']['mango']['ids'] as $id ) {
+				$p = wc_get_product( (int) $id );
+				if ( $p && $p->is_in_stock() ) {
+					$on = true;
+					break;
+				}
+			}
+		}
+	}
+	return $on;
+}
+
+/**
+ * 2.4.2: the category links in the top menu, the side menu, the shop page buttons and the footer
+ * follow the same order as the home page: Mango, Akher Gur, Khejur Gur, then the rest. Display only.
+ */
+function pfm_sf_cat_links_order( $html, $cfg ) {
+	if ( empty( $cfg['home_order']['mango'] ) || false === strpos( $html, '/product-category/khejur-gur' ) ) {
+		return $html;
+	}
+	$m     = $cfg['home_order']['mango'];
+	$up    = wp_upload_dir();
+	$file  = 'pfm-sf/pfm-' . sanitize_key( $m['img'] ) . '-' . PFM_SF_IMG_REV . '-150.webp';
+	$mango = ( pfm_sf_mango_on( $cfg ) && file_exists( trailingslashit( $up['basedir'] ) . $file ) );
+	$make  = function ( $akher ) use ( $m, $up, $file, $mango ) {
+		if ( ! $mango ) {
+			return '';
+		}
+		$a = preg_replace( '#href="[^"]*"#', 'href="' . esc_url( home_url( '/?s=mango&post_type=product' ) ) . '"', $akher, 1 );
+		$a = preg_replace( '#src="[^"]*"#', 'src="' . esc_url( trailingslashit( $up['baseurl'] ) . $file ) . '"', (string) $a );
+		return str_replace( 'Akher Gur', esc_html( $m['label'] ), (string) $a );
+	};
+	$k   = '<a\\b[^>]*href="[^"]*/product-category/khejur-gur/?"[^>]*>(?:(?!</a>).)*</a>';
+	$a   = '<a\\b[^>]*href="[^"]*/product-category/[^"]*"[^>]*>(?:(?!</a>).)*Akher Gur\\s*</a>';
+	$new = preg_replace_callback(
+		'#(<li>\\s*' . $k . '\\s*</li>)(\\s*)(<li>\\s*' . $a . '\\s*</li>)#s',
+		function ( $x ) use ( $make ) {
+			return $make( $x[3] ) . $x[3] . $x[2] . $x[1];
+		},
+		$html
+	);
+	if ( is_string( $new ) ) {
+		$html = $new;
+	}
+	$new = preg_replace_callback(
+		'#(' . $k . ')(\\s*)(' . $a . ')#s',
+		function ( $x ) use ( $make ) {
+			return $make( $x[3] ) . $x[3] . $x[2] . $x[1];
+		},
+		$html
+	);
+	return is_string( $new ) ? $new : $html;
+}
 
 /**
  * 2.4.0: puts the home page in the order mango, akher gur, khejur gur, ghee and the rest.
