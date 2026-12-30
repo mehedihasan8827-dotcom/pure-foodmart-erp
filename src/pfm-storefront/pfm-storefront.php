@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PFM Storefront
  * Description: New Pure Food Mart storefront helpers: logo, cleaned product photos, order options on the product page and the store checkout design. Display only: it never changes products, prices, stock, orders, CartFlows landing pages or their checkout. This build works only on the staging copy.
- * Version: 2.3.0
+ * Version: 2.3.1
  * Author: Pure Food Mart
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PFM_SF_VER', '2.3.0' );
+define( 'PFM_SF_VER', '2.3.1' );
 define( 'PFM_SF_IMG_REV', 'b' ); // change when the pictures change
 define( 'PFM_SF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PFM_SF_URL', plugin_dir_url( __FILE__ ) );

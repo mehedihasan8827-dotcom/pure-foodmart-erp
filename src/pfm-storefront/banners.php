@@ -38,8 +38,8 @@ function pfm_sf_banners_html() {
 	$foot  = '<span class="pfm-bn-ft">' . $tick . 'ক্যাশ অন ডেলিভারি · আগে দেখুন, পরে টাকা দিন</span>';
 	$out   = '';
 	$first = true;
-	$prod  = function ( $file, $w, $vars ) use ( $u ) {
-		return '<img class="pfm-bn-p" src="' . esc_url( $u . $file ) . '" alt="" width="' . (int) $w . '" height="600" loading="lazy" style="' . esc_attr( $vars ) . '">';
+	$prod  = function ( $file, $w, $vars, $cls = '' ) use ( $u ) {
+		return '<img class="pfm-bn-p ' . esc_attr( $cls ) . '" src="' . esc_url( $u . $file ) . '" alt="" width="' . (int) $w . '" height="600" loading="lazy" style="' . esc_attr( $vars ) . '">';
 	};
 	$bg    = function ( $file, $w, $h, $cls = '' ) use ( $u, &$first ) {
 		$a     = $first ? 'fetchpriority="high"' : 'loading="lazy"';
@@ -52,7 +52,7 @@ function pfm_sf_banners_html() {
 	if ( $k > 0 ) {
 		$out .= '<a class="pfm-slide pfm-bn pfm-bn-sc pfm-bn-1" style="--ac:#8A3B12" href="' . esc_url( pfm_sf_bn_term_url( 'khejur-gur' ) ) . '">' . $bg( 'bn-bg-khejur.webp', 1280, 720 );
 		$out .= '<span class="pfm-bn-t"><span class="pfm-bn-k">শীতের খেজুর গুড়</span><span class="pfm-bn-h">জিরান রসের<br><b>খাঁটি খেজুর গুড়</b></span><span class="pfm-bn-s">পাটালি, দানাদার ও নলেন</span><span class="pfm-bn-c">খেজুর গুড় দেখুন ' . $arrow . '</span></span>';
-		$out .= $prod( 'bn-nolen.webp', 362, '--hm:150px;--lm:30px;--bm:66px;--hd:250px;--rd:400px;--bd:70px' ) . $prod( 'bn-danadar.webp', 353, '--hm:150px;--lm:118px;--bm:70px;--hd:250px;--rd:268px;--bd:78px' ) . $prod( 'bn-patali.webp', 520, '--hm:118px;--rm:14px;--bm:44px;--hd:190px;--rd:150px;--bd:44px' );
+		$out .= $prod( 'bn-nolen.webp', 362, '--hm:0px;--rm:0px;--bm:0px;--hd:250px;--rd:400px;--bd:70px', 'pfm-bn-hm' ) . $prod( 'bn-danadar.webp', 353, '--hm:41%;--rm:27%;--bm:15%;--hd:250px;--rd:268px;--bd:78px' ) . $prod( 'bn-patali.webp', 520, '--hm:32%;--rm:3%;--bm:11%;--hd:190px;--rd:150px;--bd:44px' );
 		$out .= $foot . '</a>';
 	}
 
@@ -61,7 +61,7 @@ function pfm_sf_banners_html() {
 	if ( $a > 0 ) {
 		$out .= '<a class="pfm-slide pfm-bn pfm-bn-sc pfm-bn-2" style="--ac:#B4530B" href="' . esc_url( pfm_sf_bn_term_url( 37 ) ) . '">' . $bg( 'bn-bg-cane.webp', 1280, 720, 'pfm-bn-bg-r' );
 		$out .= '<span class="pfm-bn-t"><span class="pfm-bn-k">নতুন মৌসুমের আখের গুড়</span><span class="pfm-bn-h">অমৃত আখের<br><b>দানাদার গুড়</b></span><span class="pfm-bn-s">হাইড্রোজ, রং ও চিনি ছাড়া</span><span class="pfm-bn-c">আখের গুড় দেখুন ' . $arrow . '</span></span>';
-		$out .= $prod( 'bn-akher.webp', 360, '--hm:150px;--lm:60px;--bm:74px;--hd:250px;--rd:420px;--bd:78px' ) . $prod( 'bn-akher.webp', 360, '--hm:178px;--lm:128px;--bm:48px;--hd:296px;--rd:300px;--bd:44px' );
+		$out .= $prod( 'bn-akher.webp', 360, '--hm:39%;--rm:25%;--bm:17%;--hd:250px;--rd:420px;--bd:78px' ) . $prod( 'bn-akher.webp', 360, '--hm:47%;--rm:4%;--bm:11%;--hd:296px;--rd:300px;--bd:44px' );
 		$out .= $foot . '</a>';
 	}
 
