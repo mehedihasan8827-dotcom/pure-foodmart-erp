@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PFM Storefront
  * Description: New Pure Food Mart storefront helpers: logo, cleaned product photos, order options on the product page and the store checkout design. Display only: it never changes products, prices, stock, orders, CartFlows landing pages or their checkout. This build works only on the staging copy.
- * Version: 2.4.2
+ * Version: 2.5.0
  * Author: Pure Food Mart
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PFM_SF_VER', '2.4.2' );
+define( 'PFM_SF_VER', '2.5.0' );
 define( 'PFM_SF_IMG_REV', 'b' ); // change when the pictures change
 define( 'PFM_SF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PFM_SF_URL', plugin_dir_url( __FILE__ ) );
@@ -690,6 +690,13 @@ function pfm_sf_mango_on( $cfg ) {
  * follow the same order as the home page: Mango, Akher Gur, Khejur Gur, then the rest. Display only.
  */
 function pfm_sf_cat_links_order( $html, $cfg ) {
+	// 2.5.0: parcel tracking is not set up yet, so its link is left out of the menus and the footer
+	if ( false !== strpos( $html, '/track/' ) ) {
+		$new = preg_replace( array( '#<li>\\s*<a\\b[^>]*href="[^"]*/track/?"[^>]*>[^<]*</a>\\s*</li>#', '#<a\\b[^>]*href="[^"]*/track/?"[^>]*>[^<]*</a>#' ), '', $html );
+		if ( is_string( $new ) ) {
+			$html = $new;
+		}
+	}
 	if ( empty( $cfg['home_order']['mango'] ) || false === strpos( $html, '/product-category/khejur-gur' ) ) {
 		return $html;
 	}
@@ -1123,6 +1130,11 @@ function pfm_sf_icon( $k ) {
 		'box'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 7.500 12 3l8.500 4.500v9L12 21l-8.500-4.500v-9Z"/><path d="M3.500 7.500 12 12l8.500-4.500M12 12v9"/></svg>',
 		'tick'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',
 		'truck' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 6.500h11v10h-11zM13.500 10h4l3 3v3.500h-7"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg>',
+		'cash'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.600"/><path d="M6.500 9.500v5M17.500 9.500v5"/></svg>',
+		'swap'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg>',
+		'copy'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+		'pin'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>',
+		'bag'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
 	);
 	return isset( $p[ $k ] ) ? $p[ $k ] : '';
 }
@@ -1265,6 +1277,14 @@ add_filter(
 		}
 		if ( isset( $f['billing']['billing_phone'] ) ) {
 			$f['billing']['billing_phone']['custom_attributes']['inputmode'] = 'numeric';
+			// 2.5.0: name, mobile, address. Only the order on the page changes; the field and what is saved stay the same.
+			if ( isset( $f['billing']['billing_first_name']['priority'], $f['billing']['billing_address_1']['priority'] ) ) {
+				$a = (int) $f['billing']['billing_first_name']['priority'];
+				$b = (int) $f['billing']['billing_address_1']['priority'];
+				if ( $b - $a > 1 ) {
+					$f['billing']['billing_phone']['priority'] = $a + max( 1, (int) floor( ( $b - $a ) / 2 ) );
+				}
+			}
 		}
 		return $f;
 	},
@@ -1328,7 +1348,28 @@ add_action(
 		if ( 'checkout' !== pfm_sf_ctx() ) {
 			return;
 		}
-		echo '<div class="pfm-co-top"><h1>Checkout</h1><p>Cash on delivery. You pay when the order reaches you.</p></div>';
+		echo '<div class="pfm-co-top pfm-co-top2"><h1>Checkout</h1><span class="pfm-co-pill">' . pfm_sf_icon( 'cash' ) . 'Cash on delivery</span></div>'; // phpcs:ignore
+	},
+	1
+);
+
+add_action(
+	'woocommerce_checkout_before_order_review_heading',
+	function () {
+		if ( 'checkout' === pfm_sf_ctx() ) {
+			echo '<a class="pfm-co-more" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">Add more items</a>';
+		}
+	},
+	1
+);
+
+/** 2.5.0: the total sits beside the confirm button, in the bar at the bottom of the screen. */
+add_action(
+	'woocommerce_review_order_before_submit',
+	function () {
+		if ( pfm_sf_in_review() && WC()->cart ) {
+			echo '<div class="pfm-co-bt"><small>Total &middot; cash on delivery</small><b>' . esc_html( pfm_sf_money( WC()->cart->get_total( 'edit' ) ) ) . '</b></div>';
+		}
 	},
 	1
 );
@@ -1373,10 +1414,11 @@ add_filter(
 			return $html;
 		}
 		$q = (int) $item['quantity'];
-		return '<span class="pfm-q" data-k="' . esc_attr( $key ) . '" data-q="' . $q . '">'
+		return '<span class="pfm-qw"><span class="pfm-q" data-k="' . esc_attr( $key ) . '" data-q="' . $q . '">'
 			. '<button type="button" class="pfm-q-b pfm-q-m" aria-label="Decrease quantity">&minus;</button>'
 			. '<b aria-live="polite">' . $q . '</b>'
-			. '<button type="button" class="pfm-q-b pfm-q-p" aria-label="Increase quantity">+</button></span>';
+			. '<button type="button" class="pfm-q-b pfm-q-p" aria-label="Increase quantity">+</button></span>'
+			. '<button type="button" class="pfm-q-x">Remove</button></span>';
 	},
 	99,
 	3
@@ -1388,7 +1430,7 @@ add_filter(
 		if ( ! pfm_sf_in_review() || ! WC()->cart ) {
 			return $t;
 		}
-		return 'Confirm order · ' . pfm_sf_money( WC()->cart->get_total( 'edit' ) );
+		return 'Confirm order';
 	},
 	99
 );
@@ -1396,7 +1438,7 @@ add_filter(
 add_filter(
 	'woocommerce_shipping_package_name',
 	function ( $n ) {
-		return pfm_sf_in_review() ? 'Delivery' : $n;
+		return pfm_sf_in_review() ? 'Home delivery' : $n;
 	},
 	99
 );
@@ -1413,7 +1455,7 @@ add_filter(
 			return $label;
 		}
 		$cost = (float) $method->cost;
-		return ( $cost > 0 ) ? 'Home delivery, all Bangladesh: ' . wc_price( $cost ) : 'Free home delivery';
+		return ( $cost > 0 ) ? wc_price( $cost ) : '<span class="pfm-free">Free</span>';
 	},
 	99,
 	2
@@ -1422,7 +1464,7 @@ add_filter(
 add_filter(
 	'woocommerce_gateway_description',
 	function ( $d, $id ) {
-		return ( 'cod' === $id && pfm_sf_in_review() ) ? 'Pay the delivery man in cash when you receive your order.' : $d;
+		return ( 'cod' === $id && pfm_sf_in_review() ) ? 'Open the parcel first. Pay only if you are happy.' : $d;
 	},
 	99,
 	2
@@ -1449,15 +1491,10 @@ add_action(
 		if ( 'checkout' !== pfm_sf_ctx() ) {
 			return;
 		}
-		$cfg = pfm_sf_cfg();
-		echo '<div class="pfm-co-alt"><h3>Prefer to order by phone?</h3><p>Tell us what you need and we will place the order for you.</p><div class="pfm-co-alt-r">';
-		echo '<a class="pfm-co-btn" href="tel:' . esc_attr( $cfg['phone'] ) . '">' . pfm_sf_icon( 'call' ) . '<span>Call ' . esc_html( $cfg['phone_show'] ) . '</span></a>'; // phpcs:ignore
-		echo '<a class="pfm-co-btn pfm-co-wa" id="pfmCoWa" href="' . esc_url( pfm_sf_wa_cart_url() ) . '" target="_blank" rel="noopener">' . pfm_sf_icon( 'wa' ) . '<span>WhatsApp</span></a>'; // phpcs:ignore
-		echo '</div></div>';
-		echo '<ul class="pfm-co-trust">';
-		echo '<li>' . pfm_sf_icon( 'box' ) . '<span><b>Check first, then pay</b>Open the parcel in front of the delivery man.</span></li>'; // phpcs:ignore
-		echo '<li>' . pfm_sf_icon( 'check' ) . '<span><b>Not happy? Hand it back</b>Return it to the delivery man at no cost.</span></li>'; // phpcs:ignore
-		echo '<li>' . pfm_sf_icon( 'truck' ) . '<span><b>Home delivery</b>Dhaka 2&ndash;3 days, other districts 3&ndash;4 days.</span></li>'; // phpcs:ignore
+		echo '<ul class="pfm-co-trust pfm-co-trust2">';
+		echo '<li>' . pfm_sf_icon( 'box' ) . '<span>Check first,<br>then pay</span></li>'; // phpcs:ignore
+		echo '<li>' . pfm_sf_icon( 'swap' ) . '<span>Not happy?<br>Return it free</span></li>'; // phpcs:ignore
+		echo '<li>' . pfm_sf_icon( 'truck' ) . '<span>Dhaka 2&ndash;3 days,<br>others 3&ndash;4</span></li>'; // phpcs:ignore
 		echo '</ul>';
 	},
 	20
