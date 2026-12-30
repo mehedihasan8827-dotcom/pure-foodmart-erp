@@ -1,0 +1,247 @@
+/* PFM store checkout. Loaded only on the store checkout page (body.pfm-co). Mobile first. */
+body.pfm-co{--g:#0F3D2E;--g2:#0B2E22;--ink:#1C1B18;--mu:#6E6B63;--ln:#E8E2D6;--ln2:#D8D0C0;--bg:#FBF8F2;--sd:#F3ECDD;--au:#9A6B1F;--er:#B3261E;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Hind Siliguri",sans-serif;--s:Fraunces,Georgia,"Times New Roman",serif;margin:0!important;padding:0!important;background:var(--bg)!important;color:var(--ink);font:400 15px/1.5 var(--f)!important;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body.pfm-co *,body.pfm-co *::before,body.pfm-co *::after{box-sizing:border-box}
+body.pfm-co a{color:var(--g)}
+body.pfm-co h1,body.pfm-co h2,body.pfm-co h3{font-family:var(--f);color:var(--ink);margin:0}
+
+/* top bar */
+.pfm-co-h{display:grid;grid-template-columns:44px 1fr 74px;align-items:center;height:64px;padding:0 10px;background:rgba(251,248,242,.96);border-bottom:1px solid var(--ln)}
+.pfm-co-back{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink)!important;text-decoration:none!important}
+.pfm-co-back svg{width:22px;height:22px}
+.pfm-co-logo{justify-self:center;display:block;line-height:0}
+.pfm-co-logo img{display:block;width:auto!important;height:42px!important;max-width:none}
+.pfm-co-sec{justify-self:end;display:inline-flex;align-items:center;gap:5px;padding-right:6px;font:600 12px/1 var(--f);color:var(--mu)}
+.pfm-co-sec svg{width:15px;height:15px;color:var(--g)}
+
+/* page */
+.pfm-co-m{max-width:560px;margin:0 auto;padding:22px 16px 120px}
+.pfm-co-m>.woocommerce{display:flex;flex-direction:column}
+.pfm-co-m .woocommerce-notices-wrapper{order:0}
+.pfm-co-top{order:0;margin:0 0 18px}
+.pfm-co-top h1{font:500 30px/1.1 var(--s)!important;letter-spacing:-.02em;color:var(--g)!important;margin:0 0 6px!important}
+.pfm-co-top p{margin:0;font-size:14px;color:var(--mu)}
+.pfm-co-m form.checkout{order:2;display:flex;flex-direction:column;gap:0;margin:0}
+.pfm-co-m .woocommerce-form-coupon-toggle{order:3;margin:16px 0 0}
+.pfm-co-m form.checkout_coupon{order:4}
+.pfm-co-alt{order:5}
+.pfm-co-trust{order:6}
+
+/* notices */
+body.pfm-co .woocommerce-message,body.pfm-co .wc-block-components-notice-banner.is-success{display:none!important}
+body.pfm-co .wc-block-components-notice-banner{margin:0 0 14px!important;padding:12px 14px!important;border:1px solid var(--ln)!important;border-radius:12px!important;background:#fff!important;color:var(--ink)!important;font:400 14px/1.45 var(--f)!important;box-shadow:none!important}
+body.pfm-co .wc-block-components-notice-banner>svg{display:none!important}
+body.pfm-co .wc-block-components-notice-banner.is-error{border-color:#F0C9C5!important;background:#FDF3F2!important;color:var(--er)!important}
+body.pfm-co .wc-block-components-notice-banner ul{margin:0;padding:0;list-style:none}
+body.pfm-co .woocommerce-form-coupon-toggle .wc-block-components-notice-banner{margin:0!important;padding:0!important;border:0!important;background:transparent!important;font-size:13.5px!important;color:var(--mu)!important;justify-content:center;text-align:center}
+body.pfm-co .woocommerce-error,body.pfm-co .woocommerce-info{list-style:none;margin:0 0 14px!important;padding:12px 14px!important;border:1px solid var(--ln)!important;border-radius:12px;background:#fff!important;color:var(--ink)!important;font-size:14px;line-height:1.45}
+body.pfm-co .woocommerce-error{border-color:#F0C9C5!important;background:#FDF3F2!important;color:var(--er)!important}
+body.pfm-co .woocommerce-error::before,body.pfm-co .woocommerce-info::before,body.pfm-co .woocommerce-message::before{display:none!important}
+body.pfm-co .woocommerce-error li{margin:0;padding:0;list-style:none}
+body.pfm-co .woocommerce-error a,body.pfm-co .wc-block-components-notice-banner.is-error a{color:inherit!important;text-decoration:none!important;font-weight:500}
+body.pfm-co .woocommerce-form-coupon-toggle .woocommerce-info{margin:0!important;padding:0!important;border:0!important;background:transparent!important;font-size:13.5px;color:var(--mu)!important;text-align:center}
+body.pfm-co form.checkout_coupon{margin:10px 0 0!important;padding:14px!important;border:1px solid var(--ln)!important;border-radius:16px;background:#fff}
+body.pfm-co form.checkout_coupon p{margin:0 0 10px!important;padding:0!important;float:none!important;width:100%!important}
+body.pfm-co form.checkout_coupon .button{width:100%;height:46px;border:1px solid var(--g)!important;border-radius:12px!important;background:#fff!important;color:var(--g)!important;font:700 14px/1 var(--f)!important;text-transform:none!important;letter-spacing:0!important}
+
+/* section order on a phone: your order, delivery details, payment and confirm */
+body.pfm-co #order_review{display:contents}
+body.pfm-co #order_review_heading{order:1}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table{order:2}
+body.pfm-co #customer_details{order:3}
+body.pfm-co #payment{order:4}
+body.pfm-co #order_review_heading,body.pfm-co .pfm-co-hd,body.pfm-co .pfm-co-alt h3{float:none!important;width:auto!important;font:700 12px/1 var(--f)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)!important;margin:0 0 10px!important;padding:0!important;border:0!important}
+body.pfm-co .woocommerce-billing-fields>h3:not(.pfm-co-hd){display:none!important}
+
+/* your order */
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table{display:block;width:100%!important;margin:0 0 22px!important;padding:4px 14px;border:1px solid var(--ln)!important;border-radius:18px!important;border-collapse:separate;background:#fff!important;font-size:14.5px}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table thead{display:none}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tbody,body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tfoot{display:block}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border:0!important;border-bottom:1px solid var(--ln)!important;background:transparent!important}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tfoot tr{padding:9px 0;border-bottom:0!important}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tfoot tr:first-child{padding-top:13px}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tfoot tr.order-total{margin-top:4px;padding:13px 0;border-top:1px solid var(--ln)!important}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table th,body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table td{display:block;width:auto!important;padding:0!important;border:0!important;background:transparent!important;font-weight:400;text-align:left;color:var(--ink)}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tfoot th{font-weight:500;color:var(--mu)}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tfoot td{text-align:right;font-weight:600}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tr.order-total th{font-weight:700;color:var(--ink);font-size:15.5px}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tr.order-total td,body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table tr.order-total strong{font-weight:800;font-size:18px;color:var(--g)}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table td.product-name{flex:1 1 auto;min-width:0;display:grid!important;grid-template-columns:56px 1fr;grid-template-areas:"im nm" "im qt";column-gap:12px;row-gap:8px;align-items:center;font-size:0}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table td.product-name .pfm-ci{display:contents}
+body.pfm-co .pfm-ci-im{grid-area:im;display:block;width:56px;height:56px;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:#fff}
+body.pfm-co .pfm-ci-im img{display:block;width:100%!important;height:100%!important;object-fit:cover;margin:0!important;float:none!important}
+body.pfm-co .pfm-ci-n{grid-area:nm;font:600 14.5px/1.3 var(--f);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table td.product-name>.product-quantity{grid-area:qt;font:600 13px/1 var(--f);color:var(--mu)}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table td.product-total{flex:none;font:700 15px/1 var(--f);white-space:nowrap}
+body.pfm-co .pfm-q{grid-area:qt;display:inline-flex;align-items:center;justify-self:start;height:32px;border:1px solid var(--ln2);border-radius:999px;background:#fff;transition:opacity .15s}
+body.pfm-co .pfm-q.is-busy{opacity:.45;pointer-events:none}
+body.pfm-co .pfm-q b{min-width:26px;text-align:center;font:700 14px/1 var(--f);color:var(--ink)}
+body.pfm-co .pfm-q-b{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:34px;height:30px;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;font:500 19px/1 var(--f)!important;cursor:pointer}
+body.pfm-co #shipping_method{margin:0!important;padding:0!important;list-style:none}
+body.pfm-co #shipping_method li{margin:0!important;padding:0!important;text-indent:0!important}
+body.pfm-co #shipping_method label{display:inline;margin:0;font-weight:600;font-size:14px;color:var(--ink)}
+body.pfm-co tr.woocommerce-shipping-totals{align-items:flex-start!important}
+body.pfm-co tr.woocommerce-shipping-totals td{max-width:72%}
+
+/* delivery details */
+body.pfm-co #customer_details{float:none!important;width:100%!important;margin:0 0 22px}
+body.pfm-co #customer_details .col-1,body.pfm-co #customer_details .col-2{float:none!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+body.pfm-co .woocommerce-billing-fields__field-wrapper{padding:16px 14px 6px;border:1px solid var(--ln);border-radius:18px;background:#fff}
+body.pfm-co .form-row{float:none!important;clear:both;width:100%!important;margin:0 0 12px!important;padding:0!important}
+body.pfm-co #billing_country_field{display:none!important}
+body.pfm-co .form-row label{display:block;margin:0 0 6px!important;font:600 13px/1.2 var(--f);color:var(--ink)}
+body.pfm-co .form-row .required{color:var(--au);text-decoration:none;border:0}
+body.pfm-co .form-row .optional{font-weight:400;color:var(--mu)}
+body.pfm-co .woocommerce-input-wrapper{display:block;width:100%}
+body.pfm-co .pfm-co-m form .form-row input.input-text,body.pfm-co .pfm-co-m form .form-row textarea,body.pfm-co .pfm-co-m form .form-row select,body.pfm-co .pfm-co-m form.checkout_coupon input.input-text{display:block;width:100%!important;height:52px;margin:0!important;padding:0 14px!important;border:1px solid var(--ln2)!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;outline:0;font:500 16px/1.2 var(--f)!important;color:var(--ink)!important;-webkit-appearance:none;appearance:none}
+body.pfm-co .pfm-co-m form .form-row textarea{height:88px;padding:12px 14px!important;line-height:1.4!important}
+body.pfm-co .form-row input.input-text::placeholder,body.pfm-co .form-row textarea::placeholder{color:#A8A296;font-weight:400}
+body.pfm-co .pfm-co-m form .form-row input.input-text:focus,body.pfm-co .pfm-co-m form .form-row textarea:focus,body.pfm-co .pfm-co-m form .form-row select:focus{border-color:var(--g)!important;box-shadow:0 0 0 3px rgba(15,61,46,.12)!important}
+body.pfm-co .pfm-co-m form .form-row.woocommerce-invalid input.input-text,body.pfm-co .pfm-co-m form .form-row.woocommerce-invalid textarea{border-color:var(--er)!important;box-shadow:none!important}
+body.pfm-co .form-row .checkout-inline-error-message{margin:6px 0 0;font-size:12.5px;color:var(--er)}
+body.pfm-co .woocommerce-additional-fields>h3{display:none}
+body.pfm-co .form-row .select2-container{width:100%!important;max-width:100%}
+body.pfm-co #ship-to-different-address{font:600 14px/1.3 var(--f)!important;text-transform:none;letter-spacing:0;margin:0 0 10px!important}
+body.pfm-co .woocommerce-additional-fields__field-wrapper:not(:empty){margin-top:12px;padding:16px 14px 6px;border:1px solid var(--ln);border-radius:18px;background:#fff}
+
+/* payment and confirm */
+body.pfm-co #payment{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+body.pfm-co #payment ul.payment_methods{margin:0!important;padding:0!important;border:0!important;list-style:none}
+body.pfm-co #payment ul.payment_methods li{position:relative;margin:0 0 10px!important;padding:14px 14px 14px 46px!important;border:1px solid var(--g);border-radius:16px;background:#fff;list-style:none;line-height:1.3}
+body.pfm-co #payment ul.payment_methods li::before{content:"";position:absolute;left:14px;top:14px;width:20px;height:20px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 10.300l3 3 6-6.300'/%3E%3C/svg%3E") center/20px no-repeat}
+body.pfm-co #payment ul.payment_methods li input.input-radio{position:absolute;opacity:0;pointer-events:none}
+body.pfm-co #payment ul.payment_methods li label{display:block;margin:0!important;font:700 15px/1.3 var(--f);color:var(--ink);cursor:default}
+body.pfm-co #payment ul.payment_methods li label img{display:none}
+body.pfm-co #payment div.payment_box{display:block!important;margin:4px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:13.5px;line-height:1.45;color:var(--mu)!important}
+body.pfm-co #payment div.payment_box::before,body.pfm-co #payment div.payment_box::after{display:none!important}
+body.pfm-co #payment div.payment_box p{margin:0!important}
+body.pfm-co #payment .place-order{float:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+body.pfm-co #payment .woocommerce-terms-and-conditions-wrapper{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:var(--mu)}
+body.pfm-co #payment .woocommerce-privacy-policy-text p{margin:0}
+body.pfm-co #payment .woocommerce-privacy-policy-text:empty{display:none}
+body.pfm-co #payment noscript{display:none}
+body.pfm-co #place_order{float:none!important;display:block;width:100%!important;height:56px;min-height:0;margin:0!important;padding:0 16px!important;border:0!important;border-radius:14px!important;background:var(--g)!important;box-shadow:0 8px 20px -10px rgba(15,61,46,.6)!important;color:#fff!important;font:700 16.5px/1 var(--f)!important;letter-spacing:.005em;text-transform:none!important;cursor:pointer;transition:background .15s}
+body.pfm-co #place_order:hover,body.pfm-co #place_order:active{background:var(--g2)!important}
+body.pfm-co .blockUI.blockOverlay{background:#FBF8F2!important;opacity:.55!important;border-radius:16px}
+
+/* the confirm button stays in reach on a phone */
+@media(max-width:899px){
+body.pfm-co:not(.pfm-typing) #place_order{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto!important;z-index:60}
+body.pfm-co:not(.pfm-typing) #payment .place-order::after{content:"";display:block!important;clear:none;position:fixed;left:0;right:0;bottom:0;height:calc(82px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--ln);z-index:59}
+body.pfm-co.pfm-typing .pfm-co-m{padding-bottom:40px}
+}
+
+/* order by phone, promises, footer */
+.pfm-co-alt{margin:26px 0 0;padding:18px 14px 14px;border:1px solid var(--ln);border-radius:18px;background:var(--sd)}
+body.pfm-co .pfm-co-alt h3{font:500 20px/1.2 var(--s)!important;letter-spacing:-.01em;text-transform:none;color:var(--g)!important;margin:0 0 4px!important}
+.pfm-co-alt p{margin:0 0 14px;font-size:13.5px;color:var(--mu)}
+.pfm-co-alt-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.pfm-co .pfm-co-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 10px;border:1px solid var(--ln2);border-radius:14px;background:#fff;font:700 14px/1 var(--f);color:var(--ink)!important;text-decoration:none!important;white-space:nowrap}
+body.pfm-co .pfm-co-btn svg{flex:none;width:18px;height:18px;color:var(--g)}
+body.pfm-co .pfm-co-btn.pfm-co-wa svg{color:#128C4B}
+body.pfm-co .pfm-co-btn.pfm-co-solid{display:inline-flex;padding:0 26px;border-color:var(--g);background:var(--g);color:#fff!important}
+.pfm-co-trust{display:grid;gap:14px;margin:22px 0 0;padding:0 4px;list-style:none}
+.pfm-co-trust li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;margin:0;padding:0}
+.pfm-co-trust svg{width:22px;height:22px;margin-top:1px;color:var(--au)}
+.pfm-co-trust span{font-size:13.5px;line-height:1.45;color:var(--mu)}
+.pfm-co-trust b{display:block;font-weight:700;font-size:14px;color:var(--ink)}
+.pfm-co-f{padding:0 16px 120px;text-align:center;font-size:12.5px;color:var(--mu)}
+.pfm-co-f p{margin:0 0 4px}
+.pfm-co-m+.pfm-co-f{margin-top:-96px}
+body.pfm-co a[href*="whatsapp.com/send"]{display:none!important}
+
+/* thank you page */
+body.pfm-co.woocommerce-order-received .pfm-co-m{padding-bottom:40px}
+body.pfm-co.woocommerce-order-received .pfm-co-m+.pfm-co-f{margin-top:0;padding-bottom:40px}
+body.pfm-co .woocommerce-order>p:first-child,body.pfm-co .woocommerce-thankyou-order-received{margin:0 0 16px!important;padding:16px!important;border:1px solid #CFE3D8!important;border-radius:16px;background:#EEF6F1!important;font:600 16px/1.4 var(--f);color:var(--g)!important}
+body.pfm-co .woocommerce-thankyou-order-received::before{display:none!important}
+body.pfm-co ul.woocommerce-order-overview{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px!important;padding:16px!important;border:1px solid var(--ln);border-radius:16px;background:#fff;list-style:none}
+body.pfm-co ul.woocommerce-order-overview::before,body.pfm-co ul.woocommerce-order-overview::after{display:none!important}
+body.pfm-co ul.woocommerce-order-overview li{float:none!important;margin:0!important;padding:0!important;border:0!important;font:600 11px/1.3 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+body.pfm-co ul.woocommerce-order-overview li strong{display:block;margin-top:4px;font:700 15px/1.3 var(--f);letter-spacing:0;text-transform:none;color:var(--ink)}
+body.pfm-co .woocommerce-order h2{font:700 12px/1 var(--f)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)!important;margin:22px 0 10px!important}
+body.pfm-co .woocommerce-order table.shop_table{width:100%;margin:0!important;border:1px solid var(--ln)!important;border-radius:16px!important;border-collapse:separate;border-spacing:0;background:#fff;font-size:14.5px;overflow:hidden}
+body.pfm-co .woocommerce-order table.shop_table th,body.pfm-co .woocommerce-order table.shop_table td{padding:12px 14px!important;border:0!important;border-top:1px solid var(--ln)!important;background:transparent!important;text-align:left;font-weight:500}
+body.pfm-co .woocommerce-order table.shop_table thead th{border-top:0!important;font:700 12px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+body.pfm-co .woocommerce-order table.shop_table td:last-child,body.pfm-co .woocommerce-order table.shop_table th:last-child{text-align:right}
+body.pfm-co .woocommerce-order address{padding:14px 16px;border:1px solid var(--ln)!important;border-radius:16px!important;background:#fff;font-style:normal;line-height:1.6}
+body.pfm-co .woocommerce-order .woocommerce-columns--addresses .col-1,body.pfm-co .woocommerce-order .woocommerce-columns--addresses .col-2{float:none!important;width:100%!important}
+.pfm-co-done{margin:24px 0 0;text-align:center}
+
+/* wide screens: details on the left, order on the right */
+@media(min-width:900px){
+.pfm-co-h{height:76px;padding:0 28px}
+.pfm-co-logo img{height:50px!important}
+.pfm-co-m{max-width:1040px;padding:40px 28px 60px}
+.pfm-co-top h1{font-size:40px!important}
+.pfm-co-m form.checkout{display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto auto 1fr;column-gap:40px;align-items:start}
+body.pfm-co #customer_details{grid-column:1;grid-row:1/span 3}
+body.pfm-co #order_review_heading{grid-column:2;grid-row:1}
+body.pfm-co .pfm-co-m table.woocommerce-checkout-review-order-table{grid-column:2;grid-row:2}
+body.pfm-co #payment{grid-column:2;grid-row:3}
+.pfm-co-m .woocommerce-form-coupon-toggle .woocommerce-info{text-align:left}
+.pfm-co-alt{max-width:580px}
+.pfm-co-trust{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:34px}
+.pfm-co-f,.pfm-co-m+.pfm-co-f{margin-top:0;padding-bottom:40px}
+body.pfm-co.woocommerce-order-received .pfm-co-m{max-width:680px}
+}
+
+/* the theme uses ID selectors with !important for these, so they are matched here */
+body.pfm-co .pfm-co-m #customer_details input.input-text,body.pfm-co .pfm-co-m #customer_details textarea.input-text{padding:0 14px!important;border:1px solid var(--ln2)!important;border-radius:12px!important}
+body.pfm-co .pfm-co-m #customer_details textarea.input-text{padding:12px 14px!important}
+body.pfm-co .pfm-co-m #customer_details input.input-text:focus,body.pfm-co .pfm-co-m #customer_details textarea.input-text:focus{border-color:var(--g)!important}
+body.pfm-co .pfm-co-m #customer_details .woocommerce-invalid input.input-text{border-color:var(--er)!important}
+body.pfm-co .pfm-co-m .checkout_coupon input.input-text{padding:0 14px!important;border:1px solid var(--ln2)!important;border-radius:12px!important}
+body.pfm-co #order_review table.woocommerce-checkout-review-order-table tfoot th,body.pfm-co #order_review table.woocommerce-checkout-review-order-table tfoot td{padding:0!important;border:0!important}
+body.pfm-co #order_review #payment .place-order{margin:0!important;padding:0!important;border:0!important}
+body.pfm-co #order_review #payment ul.payment_methods{margin:0!important;padding:0!important;border:0!important}
+
+/* thank you page (own layout) */
+.pfm-ty-hero{text-align:center;padding:10px 0 4px}
+.pfm-ty-ic{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--g);color:#fff;box-shadow:0 0 0 8px rgba(15,61,46,.10)}
+.pfm-ty-ic svg{width:30px;height:30px}
+body.pfm-co .pfm-ty-hero h1{font:500 30px/1.15 var(--s)!important;letter-spacing:-.02em;color:var(--g)!important;margin:0 0 6px!important;overflow-wrap:anywhere}
+.pfm-ty-hero p{margin:0;font-size:15px;color:var(--mu)}
+.pfm-ty-hero .pfm-ty-no{margin-top:10px;font-size:13.5px}
+.pfm-ty-hero .pfm-ty-no b{color:var(--ink);font-weight:700}
+.pfm-ty-pay{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px;margin:22px 0 0;padding:16px;border-radius:18px;background:var(--g);color:#fff}
+.pfm-ty-pay span{font:600 12px/1.2 var(--f);letter-spacing:.1em;text-transform:uppercase;color:#CFE0D7}
+.pfm-ty-pay strong{font:800 24px/1 var(--f);color:#fff;white-space:nowrap}
+.pfm-ty-pay strong *{color:#fff!important}
+.pfm-ty-pay small{grid-column:1/-1;font-size:13px;line-height:1.45;color:#DDE9E2}
+.pfm-ty-steps{display:grid;gap:0;margin:22px 0 0;padding:0 4px;list-style:none;counter-reset:s}
+.pfm-ty-steps li{position:relative;display:grid;grid-template-columns:28px 1fr;gap:12px;margin:0;padding:0 0 16px}
+.pfm-ty-steps li:last-child{padding-bottom:0}
+.pfm-ty-steps li::before{content:"";position:absolute;left:10px;top:22px;bottom:-2px;width:2px;background:var(--ln)}
+.pfm-ty-steps li:last-child::before{display:none}
+.pfm-ty-steps i{position:relative;z-index:1;width:22px;height:22px;margin-top:1px;border:2px solid var(--ln2);border-radius:50%;background:var(--bg)}
+.pfm-ty-steps li.on i{border-color:var(--g);background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 10.300l3 3 6-6.300'/%3E%3C/svg%3E") center/16px no-repeat}
+.pfm-ty-steps span{font-size:13.5px;line-height:1.45;color:var(--mu)}
+.pfm-ty-steps b{display:block;font-weight:700;font-size:14.5px;color:var(--ink)}
+body.pfm-co .pfm-ty .pfm-ty-hd{font:700 12px/1 var(--f)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)!important;margin:26px 0 10px!important}
+.pfm-ty-card{padding:4px 14px;border:1px solid var(--ln);border-radius:18px;background:#fff}
+.pfm-ty-it{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
+.pfm-ty-nm{font:600 14.5px/1.3 var(--f);color:var(--ink)}
+.pfm-ty-nm small{display:block;margin-top:3px;font-weight:500;font-size:13px;color:var(--mu)}
+.pfm-ty-pr{font:700 15px/1 var(--f);white-space:nowrap}
+.pfm-ty-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14.5px}
+.pfm-ty-row span{color:var(--mu);font-weight:500}
+.pfm-ty-row b{font-weight:600}
+.pfm-ty-it+.pfm-ty-row{padding-top:13px}
+.pfm-ty-row.pfm-ty-tot{margin-top:4px;padding:13px 0;border-top:1px solid var(--ln)}
+.pfm-ty-row.pfm-ty-tot span{font-weight:700;color:var(--ink);font-size:15.5px}
+.pfm-ty-row.pfm-ty-tot b,.pfm-ty-row.pfm-ty-tot b *{font-weight:800;font-size:18px;color:var(--g)}
+.pfm-ty-ad{display:grid;gap:3px;padding:14px;font-size:14.5px;line-height:1.5}
+.pfm-ty-ad b{font-weight:700}
+.pfm-ty-ad span{color:var(--mu);overflow-wrap:anywhere}
+.pfm-ty-act{display:grid;gap:10px;margin:24px 0 0}
+body.pfm-co .pfm-ty-act .pfm-co-btn{height:52px;font-size:15px}
+body.pfm-co .pfm-ty-act .pfm-co-btn.pfm-co-solid{display:flex}
+.pfm-ty-help{margin:16px 0 0;text-align:center;font-size:13.5px;color:var(--mu)}
+.pfm-ty-extra:empty{display:none}
+@media(min-width:900px){.pfm-ty-act{grid-template-columns:1fr 1fr}body.pfm-co .pfm-ty-hero h1{font-size:38px!important}}
+body.pfm-co .pfm-ty-it .pfm-ci-im{grid-area:auto}
+body.pfm-co .pfm-ty-pay strong,body.pfm-co .pfm-ty-pay strong *{font:800 24px/1 var(--f)!important;color:#fff!important}
+body.pfm-co .pfm-ty-row b,body.pfm-co .pfm-ty-row b *{font-weight:600;color:var(--ink)}
+body.pfm-co .pfm-ty-row.pfm-ty-tot b,body.pfm-co .pfm-ty-row.pfm-ty-tot b *{font-weight:800;font-size:18px;color:var(--g)}
+body.pfm-co .pfm-ty-pr,body.pfm-co .pfm-ty-pr *{font-weight:700;color:var(--ink)}
+body.pfm-co .pfm-ty-pay strong,body.pfm-co .pfm-ty-pay strong *{letter-spacing:0!important}

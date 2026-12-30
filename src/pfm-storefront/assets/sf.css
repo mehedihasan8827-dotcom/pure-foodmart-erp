@@ -1,0 +1,78 @@
+/* PFM Storefront: additions for the new storefront pages. Every rule is limited to the storefront's own pfm- classes. */
+
+/* Logo image in place of the text wordmark */
+.pfm-logo{display:block!important;flex:none;width:122px;height:42px;background:url(../img/logo-176.webp) left center/contain no-repeat;font-size:0!important;line-height:0!important;color:transparent!important;overflow:hidden;gap:0!important}
+.pfm-logo>*{display:none!important}
+.pfm-foot .pfm-logo{width:150px;height:52px;margin-bottom:8px}
+@media(min-width:768px){.pfm-logo{width:140px;height:48px}}
+
+/* Cleaned photos sit on white */
+ul.products li.product a img,.woocommerce-product-gallery__image img{background:#fff}
+
+/* Product page: WhatsApp order and call to order */
+.pfm-qo{margin-top:16px}
+.pfm-qo-t{display:flex;align-items:center;gap:12px;margin:0 0 12px!important;font:600 11.5px/1 var(--f,inherit);letter-spacing:.1em;text-transform:uppercase;color:var(--mu,#6E6B63)}
+.pfm-qo-t::before,.pfm-qo-t::after{content:"";flex:1;height:1px;background:var(--ln,#E8E2D6)}
+.pfm-qo-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pfm-qo-b{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 10px;border:1px solid var(--ln,#E8E2D6);border-radius:14px;background:#fff;font:700 14px/1 var(--f,inherit);color:var(--ink,#1C1B18)!important;text-decoration:none!important;white-space:nowrap;transition:border-color .15s}
+.pfm-qo-b:hover{border-color:var(--g,#0F3D2E)}
+.pfm-qo-b svg{flex:none;width:18px;height:18px}
+.pfm-qo-wa svg{color:#128C4B}
+.pfm-qo-ca svg{color:var(--g,#0F3D2E)}
+.single-product .pfm-wal{display:none!important}
+
+/* Banner 3: the text block must stay see-through (only its button is green) */
+.pfm-hero .pfm-slide:nth-child(3) .pfm-slide-tx{background:transparent!important}
+
+/* Product page: small pictures under the main picture */
+.single-product .woocommerce-product-gallery ol.flex-control-thumbs{display:flex!important;gap:10px;margin:12px 0 0!important;padding:0 2px!important;list-style:none!important;overflow-x:auto;scrollbar-width:none}
+.single-product .woocommerce-product-gallery ol.flex-control-thumbs li{flex:0 0 68px;width:68px!important;margin:0!important;padding:0!important;float:none!important;list-style:none!important}
+.single-product .woocommerce-product-gallery ol.flex-control-thumbs li img{display:block;width:68px!important;height:68px!important;object-fit:cover;border-radius:14px!important;border:1.5px solid var(--ln,#E8E2D6);opacity:.7;cursor:pointer;background:#fff}
+.single-product .woocommerce-product-gallery ol.flex-control-thumbs li img.flex-active{opacity:1;border-color:var(--g,#0F3D2E)}
+
+/* Cart panel: the header's blur effect trapped the panel behind the page. No blur, panel opens on top. */
+.pfm-h,.pfm-hrow{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pfm-hrow{background:rgba(251,248,242,.985)!important}
+
+/* "Added to cart" note in the store's own look */
+.woocommerce-notices-wrapper .woocommerce-message{margin:12px 16px!important;padding:12px 14px 12px 42px!important;border:1px solid #CFE3D8!important;border-radius:14px!important;background:#EEF6F1!important;color:var(--g,#0F3D2E)!important;font:600 13.5px/1.45 var(--f,inherit)!important;box-shadow:none!important}
+.woocommerce-notices-wrapper .woocommerce-message::before{left:14px!important;top:12px!important;color:var(--g,#0F3D2E)!important}
+.woocommerce-notices-wrapper .woocommerce-message .button{display:none!important}
+.woocommerce-notices-wrapper:empty{display:none}
+
+/* Combos are not offered in the store for now: no links, no home row */
+a[href*="/product-category/combos"]{display:none!important}
+li:has(>a[href*="/product-category/combos"]){display:none!important}
+.home .e-con.e-parent:has(.pfm-hscroll){display:none!important}
+
+/* Product page on wide screens: picture on the left, details on the right */
+@media(min-width:900px){
+.single-product .elementor-location-single>.e-con:first-child>.e-con-inner{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:0;align-items:start;align-content:start}
+.single-product .elementor-location-single>.e-con:first-child>.e-con-inner>*{grid-column:2;width:auto!important;max-width:none!important;margin-bottom:16px}
+.single-product .elementor-location-single>.e-con:first-child>.e-con-inner>.elementor-widget-html:first-child{grid-column:1/-1;grid-row:1}
+.single-product .elementor-location-single>.e-con:first-child>.e-con-inner>.elementor-widget-woocommerce-product-images{grid-column:1;grid-row:2/span 7;position:sticky;top:112px;margin-bottom:0}
+.single-product .elementor-location-single>.e-con:first-child>.e-con-inner>.elementor-widget-woocommerce-product-title{margin-top:8px}
+.single-product .elementor-location-single>.e-con:first-child>.e-con-inner .pfm-usp{margin-top:8px}
+}
+
+/* Extra home rows added by the plugin */
+.pfm-row-x{margin:0 0 44px}
+.pfm-row-x .pfm-grid{margin-top:16px}
+.pfm-row-x .woocommerce{margin:0}
+
+/* Product page: short facts under the order buttons */
+.pfm-facts{margin:18px 0 0;padding:16px 16px 6px;background:#fff;border:1px solid #E9E4D8;border-radius:16px}
+.pfm-facts h2{margin:0 0 10px;font:600 17px/1.3 Fraunces,Georgia,serif;color:#17201A}
+.pfm-facts ul{list-style:none;margin:0;padding:0}
+.pfm-facts li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:14px;line-height:1.5;color:#3d4a42}
+.pfm-facts li svg{flex:0 0 18px;width:18px;height:18px;margin-top:2px;color:#1F5C3A}
+
+/* 2.0.3 */
+.pfm-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.elementor-menu-cart__footer-buttons a.elementor-button--view-cart{display:none!important}
+.elementor-menu-cart__footer-buttons{display:block!important}
+.elementor-menu-cart__footer-buttons a.elementor-button--checkout{display:flex!important;width:100%}
+.pfm-track{max-width:560px;margin:8px auto 40px;padding:22px 18px;background:#fff;border:1px solid #E9E4D8;border-radius:18px}
+.pfm-track h2{margin:0 0 8px;font:600 22px/1.25 Fraunces,Georgia,serif;color:#17201A}
+.pfm-track p{margin:0 0 14px;font-size:15px;line-height:1.55;color:#3d4a42}
+.pfm-track .pfm-track-s{margin:14px 0 0;font-size:13px;color:#5F6B63}
