@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PFM Storefront
  * Description: New Pure Food Mart storefront helpers: logo, cleaned product photos, order options on the product page and the store checkout design. Display only: it never changes products, prices, stock, orders, CartFlows landing pages or their checkout. This build works only on the staging copy.
- * Version: 2.1.1
+ * Version: 2.2.0
  * Author: Pure Food Mart
  * Requires PHP: 7.4
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PFM_SF_VER', '2.1.1' );
+define( 'PFM_SF_VER', '2.2.0' );
 define( 'PFM_SF_IMG_REV', 'b' ); // change when the pictures change
 define( 'PFM_SF_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PFM_SF_URL', plugin_dir_url( __FILE__ ) );
@@ -199,8 +199,90 @@ function pfm_sf_cfg() {
 			$c[ $k ] = ( is_array( $c[ $k ] ) && is_array( $v ) ) ? ( $v + $c[ $k ] ) : $v;
 		}
 	}
+	// Settings saved on single products by the team (Products > edit a product > "PFM Storefront" box) win over the lists above.
+	foreach ( pfm_sf_meta_rules() as $pid => $r ) {
+		if ( '' !== $r['name'] ) {
+			$c['names'][ $pid ] = $r['name'];
+		}
+		if ( 'show' === $r['vis'] ) {
+			$c['hide'] = array_values( array_diff( array_map( 'intval', (array) $c['hide'] ), array( $pid ) ) );
+			$c['show'] = array_values( array_unique( array_merge( array_map( 'intval', (array) $c['show'] ), array( $pid ) ) ) );
+		} elseif ( 'hide' === $r['vis'] ) {
+			$c['show'] = array_values( array_diff( array_map( 'intval', (array) $c['show'] ), array( $pid ) ) );
+			$c['hide'] = array_values( array_unique( array_merge( array_map( 'intval', (array) $c['hide'] ), array( $pid ) ) ) );
+		}
+	}
 	return $c;
 }
+
+/** Per-product store settings saved by the team: product ID => array( name, vis ). Cached for ten minutes. */
+function pfm_sf_meta_rules() {
+	global $wpdb;
+	$out = get_transient( 'pfm_sf_meta_rules' );
+	if ( is_array( $out ) ) {
+		return $out;
+	}
+	$out  = array();
+	$rows = $wpdb->get_results( "SELECT post_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE meta_key IN ('_pfm_sf_name','_pfm_sf_vis') AND meta_value <> ''" ); // phpcs:ignore
+	foreach ( (array) $rows as $r ) {
+		$id = (int) $r->post_id;
+		if ( ! isset( $out[ $id ] ) ) {
+			$out[ $id ] = array(
+				'name' => '',
+				'vis'  => '',
+			);
+		}
+		if ( '_pfm_sf_name' === $r->meta_key ) {
+			$out[ $id ]['name'] = sanitize_text_field( $r->meta_value );
+		} elseif ( in_array( $r->meta_value, array( 'show', 'hide' ), true ) ) {
+			$out[ $id ]['vis'] = $r->meta_value;
+		}
+	}
+	set_transient( 'pfm_sf_meta_rules', $out, 10 * MINUTE_IN_SECONDS );
+	return $out;
+}
+
+add_action(
+	'add_meta_boxes_product',
+	function () {
+		add_meta_box( 'pfm-sf-box', 'PFM Storefront', 'pfm_sf_meta_box', 'product', 'side', 'high' );
+	}
+);
+
+function pfm_sf_meta_box( $post ) {
+	$name = (string) get_post_meta( $post->ID, '_pfm_sf_name', true );
+	$vis  = (string) get_post_meta( $post->ID, '_pfm_sf_vis', true );
+	wp_nonce_field( 'pfm_sf_box', 'pfm_sf_box_n' );
+	echo '<p><label for="pfm_sf_name"><strong>Name in the new store (English)</strong></label><br><input type="text" id="pfm_sf_name" name="pfm_sf_name" value="' . esc_attr( $name ) . '" style="width:100%" placeholder="e.g. Jiran Patali Gur 1kg"></p>';
+	echo '<p><label for="pfm_sf_vis"><strong>Show in the new store</strong></label><br><select id="pfm_sf_vis" name="pfm_sf_vis" style="width:100%">';
+	foreach ( array( '' => 'Automatic', 'show' => 'Always show', 'hide' => 'Hide' ) as $k => $l ) {
+		echo '<option value="' . esc_attr( $k ) . '"' . selected( $vis, $k, false ) . '>' . esc_html( $l ) . '</option>';
+	}
+	echo '</select></p><p class="description">Only the new English store uses these. The product title, price, stock, landing pages and orders are not changed. Leave the name empty to keep the current one.</p>';
+}
+
+add_action(
+	'save_post_product',
+	function ( $post_id ) {
+		if ( ! isset( $_POST['pfm_sf_box_n'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['pfm_sf_box_n'] ) ), 'pfm_sf_box' ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		$name = isset( $_POST['pfm_sf_name'] ) ? sanitize_text_field( wp_unslash( $_POST['pfm_sf_name'] ) ) : '';
+		$vis  = isset( $_POST['pfm_sf_vis'] ) ? sanitize_key( wp_unslash( $_POST['pfm_sf_vis'] ) ) : '';
+		if ( '' !== $name ) {
+			update_post_meta( $post_id, '_pfm_sf_name', $name );
+		} else {
+			delete_post_meta( $post_id, '_pfm_sf_name' );
+		}
+		if ( in_array( $vis, array( 'show', 'hide' ), true ) ) {
+			update_post_meta( $post_id, '_pfm_sf_vis', $vis );
+		} else {
+			delete_post_meta( $post_id, '_pfm_sf_vis' );
+		}
+		delete_transient( 'pfm_sf_meta_rules' );
+		do_action( 'litespeed_purge_all' );
+	}
+);
 
 /** True when the request carries any CartFlows marker (a landing page or its order form). */
 function pfm_sf_has_wcf() {
