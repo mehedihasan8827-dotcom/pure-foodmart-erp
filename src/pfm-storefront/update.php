@@ -135,7 +135,7 @@ function pfm_sf_update_rollback() {
 
 /** The "Updates" part of Tools > PFM Storefront. */
 function pfm_sf_update_panel() {
-	$i   = pfm_sf_update_info();
+	$i   = pfm_sf_update_info( isset( $_GET['pfm_check'] ) ); // phpcs:ignore
 	$new = $i && version_compare( $i['version'], PFM_SF_VER, '>' );
 	$msg = get_transient( 'pfm_sf_upd_msg' );
 	echo '<hr style="margin:26px 0"><h2>Updates</h2>';
