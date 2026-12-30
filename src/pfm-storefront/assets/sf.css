@@ -145,3 +145,17 @@ li:has(>a[href*="/product-category/combos"]){display:none!important}
 .pfm-hero .pfm-slide.pfm-bn .pfm-bn-card .pfm-bn-s{font-size:12px}
 }
 @media (min-width:600px) and (max-width:899px){.pfm-hero .pfm-slide.pfm-bn{aspect-ratio:16/9}}
+
+/* 2.3.2: flatter phone banners (about 358 x 210), chosen by Mehedi as option B */
+@media (max-width:599px){
+.pfm-hero .pfm-slide.pfm-bn{aspect-ratio:16/9}
+.pfm-hero .pfm-slide.pfm-bn .pfm-bn-t{padding:11px 0 0 14px;width:62%}
+.pfm-hero .pfm-slide.pfm-bn .pfm-bn-k{font-size:10.5px;padding:3px 9px}
+.pfm-hero .pfm-slide.pfm-bn .pfm-bn-h{font-size:21px;line-height:1.14;margin:5px 0 2px}
+.pfm-hero .pfm-slide.pfm-bn .pfm-bn-s{font-size:12px}
+.pfm-hero .pfm-slide.pfm-bn .pfm-bn-c{font-size:12px;padding:7px 12px;margin-top:7px;gap:6px}
+.pfm-hero .pfm-slide.pfm-bn .pfm-bn-ft{font-size:10.5px;padding:4px 8px}
+.pfm-hero .pfm-slide.pfm-bn .pfm-bn-card{right:8px;top:8px;width:60%;padding:9px 11px 10px;border-radius:16px}
+.pfm-hero .pfm-slide.pfm-bn .pfm-bn-card .pfm-bn-h{font-size:18.5px;margin:5px 0 2px}
+.pfm-hero .pfm-slide.pfm-bn .pfm-bn-card .pfm-bn-s{font-size:11px}
+}
